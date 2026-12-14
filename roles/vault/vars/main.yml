@@ -8,7 +8,7 @@ vault_deb_architecture_map:
   aarch64: "arm64"
   armv7l: "arm"
   armv6l: "arm"
-vault_architecture: "{{ vault_deb_architecture_map[ansible_architecture] | default(ansible_architecture) }}"
+vault_architecture: "{{ vault_deb_architecture_map[ansible_facts.architecture] | default(ansible_facts.architecture) }}"
 vault_service_name: "vault"
 vault_github_api: https://api.github.com/repos
 vault_github_project: hashicorp/vault

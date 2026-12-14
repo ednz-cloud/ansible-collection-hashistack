@@ -50,7 +50,7 @@
     - name: "install | Set consul package name to download"
       ansible.builtin.set_fact:
         _consul_package_name: >-
-          consul_{{ _consul_wanted_version }}_linux_{{ consul_deb_architecture_map[ansible_architecture] }}.zip
+          consul_{{ _consul_wanted_version }}_linux_{{ consul_deb_architecture_map[ansible_facts.architecture] }}.zip
         _consul_shasum_file_name: >-
           consul_{{ _consul_wanted_version }}_SHA256SUMS
 

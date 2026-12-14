@@ -8,7 +8,7 @@ nomad_deb_architecture_map:
   aarch64: "arm64"
   armv7l: "arm"
   armv6l: "arm"
-nomad_architecture: "{{ nomad_deb_architecture_map[ansible_architecture] | default(ansible_architecture) }}"
+nomad_architecture: "{{ nomad_deb_architecture_map[ansible_facts.architecture] | default(ansible_facts.architecture) }}"
 nomad_service_name: "nomad"
 nomad_github_api: https://api.github.com/repos
 nomad_github_project: hashicorp/nomad

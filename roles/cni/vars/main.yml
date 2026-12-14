@@ -7,5 +7,5 @@ cni_deb_architecture_map:
   aarch64: "arm64"
   armv7l: "arm"
   armv6l: "arm"
-cni_architecture: "{{ cni_deb_architecture_map[ansible_architecture] | default(ansible_architecture) }}"
+cni_architecture: "{{ cni_deb_architecture_map[ansible_facts.architecture] | default(ansible_facts.architecture) }}"
 cni_consul_cni_repository_url: https://releases.hashicorp.com/consul-cni

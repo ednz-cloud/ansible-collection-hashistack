@@ -50,7 +50,7 @@ consul_rejoin_after_leave: true
 
 consul_join_configuration:
   retry_join:
-    - "{{ ansible_default_ipv4.address }}"
+    - "{{ ansible_facts.default_ipv4.address }}"
   retry_interval: 30s
   retry_max: 0
 
@@ -73,7 +73,7 @@ consul_ui_configuration:
 #########################
 
 consul_bind_addr: "0.0.0.0"
-consul_advertise_addr: "{{ ansible_default_ipv4.address }}"
+consul_advertise_addr: "{{ ansible_facts.default_ipv4.address }}"
 consul_address_configuration:
   client_addr: "{{ consul_bind_addr }}"
   bind_addr: "{{ consul_advertise_addr }}"

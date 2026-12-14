@@ -36,7 +36,7 @@ nomad_datacenter: dc1
 #########################
 
 nomad_bind_addr: "0.0.0.0"
-nomad_advertise_addr: "{{ ansible_default_ipv4.address }}"
+nomad_advertise_addr: "{{ ansible_facts.default_ipv4.address }}"
 nomad_address_configuration:
   bind_addr: "{{ nomad_bind_addr }}"
   addresses:
@@ -78,7 +78,7 @@ nomad_server_configuration:
   bootstrap_expect: "{{ nomad_server_bootstrap_expect | int }}"
   server_join:
     retry_join:
-      - "{{ ansible_default_ipv4.address }}"
+      - "{{ ansible_facts.default_ipv4.address }}"
 
 ##############################
 # client configuration #

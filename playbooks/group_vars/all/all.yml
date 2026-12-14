@@ -5,8 +5,8 @@
 
 manage_pip_packages_break_system_packages: >-
   {{
-    (ansible_distribution == 'Debian' and (ansible_distribution_version|int) >= 12)
-    or (ansible_distribution == 'Ubuntu' and (ansible_distribution_major_version|int) >= 24)
+    (ansible_facts.distribution == 'Debian' and (ansible_facts.distribution_version|int) >= 12)
+    or (ansible_facts.distribution == 'Ubuntu' and (ansible_facts.distribution_major_version|int) >= 24)
   }}
 
 hashistack_configuration_directory: "{{ lookup('env', 'PWD') }}/etc/hashistack"

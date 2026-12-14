@@ -12,8 +12,8 @@ consul_deb_architecture_map:
 consul_envoy_architecture_map:
   x86_64: "x86_64"
   aarch64: "aarch64"
-consul_architecture: "{{ consul_deb_architecture_map[ansible_architecture] | default(ansible_architecture) }}"
-consul_envoy_architecture: "{{ consul_envoy_architecture_map[ansible_architecture] | default(ansible_architecture) }}"
+consul_architecture: "{{ consul_deb_architecture_map[ansible_facts.architecture] | default(ansible_facts.architecture) }}"
+consul_envoy_architecture: "{{ consul_envoy_architecture_map[ansible_facts.architecture] | default(ansible_facts.architecture) }}"
 consul_service_name: "consul"
 consul_github_api: https://api.github.com/repos
 consul_envoy_github_project: envoyproxy/envoy

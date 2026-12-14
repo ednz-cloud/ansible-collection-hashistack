@@ -148,8 +148,8 @@
           - groups['all'] | map('extract', hostvars, ['ansible_facts', 'hostname']) | list | unique | length
             ==
             groups['all'] | map('extract', hostvars, ['ansible_facts', 'hostname']) | list | length
-        fail_msg: "Duplicate ansible_hostname detected in inventory!"
-        success_msg: "All ansible_hostnames are unique."
+        fail_msg: "Duplicate hostname detected in inventory!"
+        success_msg: "All hostnames are unique."
 
     - name: "Checking the api_interface is present"
       ansible.builtin.fail:

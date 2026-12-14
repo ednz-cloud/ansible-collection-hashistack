@@ -33,7 +33,7 @@
     - name: "consul_cni_install | Set consul-cni package name to download"
       ansible.builtin.set_fact:
         _cni_consul_cni_package_name: >-
-          consul-cni_{{ _cni_consul_cni_wanted_version }}_linux_{{ cni_deb_architecture_map[ansible_architecture] }}.zip
+          consul-cni_{{ _cni_consul_cni_wanted_version }}_linux_{{ cni_deb_architecture_map[ansible_facts.architecture] }}.zip
         _cni_consul_cni_shasum_file_name: >-
           consul-cni_{{ _cni_consul_cni_wanted_version }}_SHA256SUMS
 

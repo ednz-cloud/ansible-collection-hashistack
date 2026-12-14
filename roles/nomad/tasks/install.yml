@@ -51,7 +51,7 @@
     - name: "install | Set nomad package name to download"
       ansible.builtin.set_fact:
         _nomad_package_name: >-
-          nomad_{{ _nomad_wanted_version }}_linux_{{ nomad_deb_architecture_map[ansible_architecture] }}.zip
+          nomad_{{ _nomad_wanted_version }}_linux_{{ nomad_deb_architecture_map[ansible_facts.architecture] }}.zip
         _nomad_shasum_file_name: >-
           nomad_{{ _nomad_wanted_version }}_SHA256SUMS
 

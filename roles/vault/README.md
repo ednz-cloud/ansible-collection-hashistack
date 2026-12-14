@@ -96,7 +96,7 @@ vault_bind_addr: "0.0.0.0"
 Defines the IP address that Vault will bind to for communication. Default is `"0.0.0.0"`, allowing connections from any IP address.
 
 ```yaml
-vault_cluster_addr: "{{ ansible_default_ipv4.address }}"
+vault_cluster_addr: "{{ ansible_facts.default_ipv4.address }}"
 ```
 Sets the address for Vault cluster communication, typically the IP of the host running Vault.
 

@@ -50,7 +50,7 @@
     - name: "install | Set vault package name to download"
       ansible.builtin.set_fact:
         _vault_package_name: >-
-          vault_{{ _vault_wanted_version }}_linux_{{ vault_deb_architecture_map[ansible_architecture] }}.zip
+          vault_{{ _vault_wanted_version }}_linux_{{ vault_deb_architecture_map[ansible_facts.architecture] }}.zip
         _vault_shasum_file_name: >-
           vault_{{ _vault_wanted_version }}_SHA256SUMS
 

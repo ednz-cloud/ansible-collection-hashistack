@@ -29,7 +29,7 @@ vault_extra_configuration: {}
 
 vault_cluster_name: vault
 vault_bind_addr: "0.0.0.0"
-vault_cluster_addr: "{{ ansible_default_ipv4.address }}"
+vault_cluster_addr: "{{ ansible_facts.default_ipv4.address }}"
 vault_enable_ui: true
 vault_disable_mlock: false
 vault_disable_cache: false

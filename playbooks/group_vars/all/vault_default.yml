@@ -81,7 +81,7 @@ vault_seal_configuration: >-
 hashistack_default_vault_storage_configuration:
   raft:
     path: "{{ vault_data_dir }}"
-    node_id: "{{ ansible_hostname }}"
+    node_id: "{{ ansible_facts.hostname }}"
     retry_join: >-
       {%- set ns = namespace(results=[]) -%}
         {%- for host in groups['vault_servers'] -%}

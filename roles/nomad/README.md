@@ -102,7 +102,7 @@ nomad_bind_addr: "0.0.0.0"
 Specifies the address that Nomad will bind to for incoming connections. The default value `0.0.0.0` allows Nomad to listen on all available interfaces.
 
 ```yaml
-nomad_advertise_addr: "{{ ansible_default_ipv4.address }}"
+nomad_advertise_addr: "{{ ansible_facts.default_ipv4.address }}"
 ```
 Sets the address that Nomad will advertise to other nodes in the cluster. It typically uses the default IPv4 address of the host.
 
@@ -177,7 +177,7 @@ nomad_server_configuration:
   encrypt: "{{ 'mysupersecretgossipencryptionkey' | b64encode }}"
   server_join:
     retry_join:
-      - "{{ ansible_default_ipv4.address }}"
+      - "{{ ansible_facts.default_ipv4.address }}"
 ```
 Defines the server configuration stanza. Includes:
 - `enabled`: References the `nomad_enable_server` variable to enable or disable the server.

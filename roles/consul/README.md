@@ -126,7 +126,7 @@ Specifies whether the Consul agent should automatically rejoin the cluster after
 ```yaml
 consul_join_configuration:
   retry_join:
-    - "{{ ansible_default_ipv4.address }}"
+    - "{{ ansible_facts.default_ipv4.address }}"
   retry_interval: 30s
   retry_max: 0
 ```
@@ -160,7 +160,7 @@ consul_bind_addr: "0.0.0.0"
 Specifies the address that Consul will bind to for incoming connections.
 
 ```yaml
-consul_advertise_addr: "{{ ansible_default_ipv4.address }}"
+consul_advertise_addr: "{{ ansible_facts.default_ipv4.address }}"
 ```
 Defines the address that Consul will advertise to other members of the cluster.
 
