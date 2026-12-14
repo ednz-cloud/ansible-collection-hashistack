@@ -16,6 +16,13 @@ enable_nomad: "yes"
 
 nomad_version: "2.0.3"
 
+# OpenStack exposes an EC2-compatible metadata service that breaks Nomad's
+# env_aws fingerprinter (IMDSv2 token 404, then timeout), crash-looping
+# clients on startup. See https://github.com/hashicorp/nomad/issues/25591
+hashistack_nomad_client_configuration:
+  options:
+    fingerprint.denylist: "env_aws,env_gce,env_azure,env_digitalocean"
+
 api_interface: "enp3s0"
 api_interface_address: "{{ ansible_facts[api_interface]['ipv4']['address'] }}"
 
