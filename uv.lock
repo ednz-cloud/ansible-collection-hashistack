@@ -377,7 +377,7 @@ wheels = [
 
 [[package]]
 name = "ednz-cloud-hashistack"
-version = "0.16.1"
+version = "0.16.2"
 source = { virtual = "." }
 dependencies = [
     { name = "ansible-core" },

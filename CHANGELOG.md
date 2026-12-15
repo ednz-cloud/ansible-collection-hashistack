@@ -1,3 +1,13 @@
+## v0.16.2 (2026-12-15)
+
+### Fix
+
+- **deps**: bump ednz_cloud.utils to v0.13.2
+
+### Refactor
+
+- use ansible_facts namespace instead of injected fact vars
+
 ## v0.16.1 (2026-11-03)
 
 ### Fix
